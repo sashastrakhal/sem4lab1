@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Сума за день — Трекер КБЖУ{% endblock %}
+{% block content %}
+<h1 class="mb-4">Сума КБЖУ за день</h1>
+<form method="get" class="row g-3 mb-4">
+  <div class="col-auto">
+    <input type="date" name="date" class="form-control" value="{{ day|date:'Y-m-d' }}">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Показати</button>
+  </div>
+</form>
+
+<h3>{{ day }}</h3>
+<div class="row text-center g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card {% if total_kcal > target_kcal %}border-warning{% endif %}">
+      <div class="card-body">
+        <h5 class="card-title">Ккал</h5>
+        <p class="card-text fs-4">{{ total_kcal }} / {{ target_kcal }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Білки</h5>
+        <p class="card-text fs-4">{{ total_prot }} / {{ target_protein }}г</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Жири</h5>
+        <p class="card-text fs-4">{{ total_fat }} / {{ target_fat }}г</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Вуглеводи</h5>
+        <p class="card-text fs-4">{{ total_carb }}г</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if meals %}
+  <h5>Прийоми за цей день:</h5>
+  <ul class="list-group">
+    {% for meal in meals %}
+      <li class="list-group-item">
+        <strong>{{ meal.get_meal_type_display }}</strong>
+        <ul class="mt-2">
+          {% for item in meal.items.all %}
+            <li>{{ item.product.name }} — {{ item.weight_grams }}г</li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Додати продукт — Трекер КБЖУ{% endblock %}
+{% block content %}
+<h1 class="mb-4">Новий продукт</h1>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Категорія</label>
+    <select name="category" class="form-select" required>
+      <option value="">— Оберіть категорію —</option>
+      {% for cat in categories %}
+        <option value="{{ cat.id }}">{{ cat.name }}</option>
+      {% endfor %}
+    </select>
+    <div class="mt-1"><a href="{% url 'category_add' %}" class="small">+ Додати нову категорію</a></div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Назва продукту</label>
+    <input type="text" name="name" class="form-control" maxlength="255" required>
+  </div>
+  <div class="row">
+    <div class="col mb-3">
+      <label class="form-label">Ккал (на 100г)</label>
+      <input type="number" name="kcal_100g" class="form-control" min="0" required>
+    </div>
+    <div class="col mb-3">
+      <label class="form-label">Білки (на 100г)</label>
+      <input type="number" name="prot_100g" class="form-control" step="0.01" min="0" required>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col mb-3">
+      <label class="form-label">Жири (на 100г)</label>
+      <input type="number" name="fat_100g" class="form-control" step="0.01" min="0" required>
+    </div>
+    <div class="col mb-3">
+      <label class="form-label">Вуглеводи (на 100г)</label>
+      <input type="number" name="carb_100g" class="form-control" step="0.01" min="0" required>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-success">Зберегти</button>
+  <a href="{% url 'meal_list' %}" class="btn btn-secondary">Скасувати</a>
+</form>
+{% if categories|length == 0 %}
+<div class="alert alert-warning mt-3">Спочатку <a href="{% url 'category_add' %}">додайте категорію</a>.</div>
+{% endif %}
+{% endblock %}

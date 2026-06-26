@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Додати категорію — Трекер КБЖУ{% endblock %}
+{% block content %}
+<h1 class="mb-4">Нова категорія</h1>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Назва категорії</label>
+    <input type="text" name="name" class="form-control" maxlength="255" required>
+  </div>
+  <button type="submit" class="btn btn-success">Зберегти</button>
+  <a href="{% url 'product_add' %}" class="btn btn-secondary">Назад до додавання продукту</a>
+</form>
+{% endblock %}

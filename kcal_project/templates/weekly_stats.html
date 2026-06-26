@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Статистика за тиждень — Трекер КБЖУ{% endblock %}
+{% block content %}
+<h1 class="mb-4">Статистика КБЖУ за тиждень</h1>
+<div class="table-responsive">
+  <table class="table table-bordered text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>Дата</th>
+        <th>Ккал</th>
+        <th>Білки (г)</th>
+        <th>Жири (г)</th>
+        <th>Вуглеводи (г)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in day_data %}
+        <tr>
+          <td>{{ d.date|date:"D, d.m" }}</td>
+          <td class="{% if d.kcal > target_kcal %}text-warning{% endif %}">{{ d.kcal }}</td>
+          <td>{{ d.prot }}</td>
+          <td>{{ d.fat }}</td>
+          <td>{{ d.carb }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

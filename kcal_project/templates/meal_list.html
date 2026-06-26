@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Прийоми їжі — Трекер КБЖУ{% endblock %}
+{% block content %}
+<h1 class="mb-4">Прийоми їжі</h1>
+<a href="{% url 'meal_add' %}" class="btn btn-primary mb-3">+ Новий прийом</a>
+{% if meals %}
+  <div class="list-group">
+    {% for meal in meals %}
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ meal.get_meal_type_display }}</strong>
+          <span class="text-muted ms-2">{{ meal.created_date }}</span>
+          <span class="badge bg-secondary ms-2">{{ meal.items.count }} шт.</span>
+        </div>
+        <a href="{% url 'meal_item_add' meal.id %}" class="btn btn-sm btn-outline-success">+ Додати страву</a>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">Поки немає записів.</p>
+{% endif %}
+{% endblock %}

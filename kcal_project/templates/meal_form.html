@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Додати прийом — Трекер КБЖУ{% endblock %}
+{% block content %}
+<h1 class="mb-4">Новий прийом їжі</h1>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Тип прийому</label>
+    <select name="meal_type" class="form-select" required>
+      <option value="breakfast">Сніданок</option>
+      <option value="lunch">Обід</option>
+      <option value="dinner">Вечеря</option>
+      <option value="snack">Перекус</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Дата</label>
+    <input type="date" name="date" class="form-control" value="{{ today }}">
+  </div>
+  <button type="submit" class="btn btn-success">Створити</button>
+  <a href="{% url 'meal_list' %}" class="btn btn-secondary">Скасувати</a>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Додати страву — Трекер КБЖУ{% endblock %}
+{% block content %}
+<h1 class="mb-4">Додати страву до <span class="text-secondary">{{ meal_log.get_meal_type_display }} ({{ meal_log.created_date }})</span></h1>
+
+<h5 class="mb-3">Вже додано:</h5>
+<ul class="list-group mb-4">
+  {% for item in meal_log.items.all %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ item.product.name }} — {{ item.weight_grams }}г</span>
+      <span class="text-muted">{{ item.product.kcal_100g|floatformat:0 }} ккал/100г</span>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">Поки порожньо</li>
+  {% endfor %}
+</ul>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Продукт</label>
+    <select name="product" class="form-select" required>
+      {% for p in products %}
+        <option value="{{ p.id }}">{{ p.category.name }} — {{ p.name }} ({{ p.kcal_100g }} ккал)</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Вага (грами)</label>
+    <input type="number" name="weight" class="form-control" min="1" required>
+  </div>
+  <button type="submit" class="btn btn-success">Додати</button>
+  <a href="{% url 'meal_list' %}" class="btn btn-secondary">Назад</a>
+</form>
+{% endblock %}
